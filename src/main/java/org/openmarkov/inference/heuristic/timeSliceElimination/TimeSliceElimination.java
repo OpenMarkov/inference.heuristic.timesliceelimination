@@ -20,7 +20,7 @@ import org.openmarkov.core.exception.NonProjectablePotentialException;
 import org.openmarkov.core.exception.WrongCriterionException;
 import org.openmarkov.core.inference.heuristic.EliminationHeuristic;
 import org.openmarkov.core.model.network.ProbNet;
-import org.openmarkov.core.model.network.ProbNode;
+import org.openmarkov.core.model.network.Node;
 import org.openmarkov.core.model.network.Variable;
 
 /**
@@ -84,16 +84,16 @@ public class TimeSliceElimination extends EliminationHeuristic {
 
 	@Override
 	public Variable getVariableToDelete() {
-		ProbNode bestNode = null;
+		Node bestNode = null;
         int numNeighborsBestNode = Integer.MAX_VALUE;
         if(currentIndex >= 0)
         {
 	        for (int i = variablesToEliminateInSlices.size() - 1; i >= 0 && bestNode == null; i--) {
 	            for (Variable variable : variablesToEliminateInSlices.get(i).get(currentIndex)) {
-	                ProbNode node = probNet.getProbNode(variable);
+	                Node node = probNet.getNode(variable);
 	                if(node != null)
 	                {
-		                int numSiblings = node.getNode().getNumSiblings();
+		                int numSiblings = node.getNumSiblings();
 		                if (numSiblings < numNeighborsBestNode) {
 		                    bestNode = node;
 		                    numNeighborsBestNode = numSiblings;
