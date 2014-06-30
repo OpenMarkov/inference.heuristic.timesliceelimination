@@ -4,14 +4,14 @@ import java.util.List;
 
 import org.openmarkov.core.exception.NotEvaluableNetworkException;
 import org.openmarkov.core.inference.InferenceAlgorithm;
-import org.openmarkov.core.inference.InferenceAlgorithmTests;
+import org.openmarkov.core.inference.InferenceAlgorithmBNTest;
 import org.openmarkov.core.inference.heuristic.EliminationHeuristic;
 import org.openmarkov.core.inference.heuristic.HeuristicFactory;
 import org.openmarkov.core.model.network.ProbNet;
 import org.openmarkov.core.model.network.Variable;
 import org.openmarkov.inference.variableElimination.VariableElimination;
 
-public class TimeSliceEliminationTest extends InferenceAlgorithmTests{
+public class TimeSliceEliminationBNTest extends InferenceAlgorithmBNTest{
 
 	@Override
 	public InferenceAlgorithm buildInferenceAlgorithm(ProbNet probNet)
