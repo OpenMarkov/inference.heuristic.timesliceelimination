@@ -2,7 +2,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>org.openmarkov</groupId>
   <artifactId>org.openmarkov.inference.heuristic.timeSliceElimination</artifactId>
-  <version>0.0.1-SNAPSHOT</version>
+  <version>0.1.5-SNAPSHOT</version>
   <name>org.openmarkov.inference.heuristic.timeSliceElimination</name>
   <description>Heuristic for the elimination order of variables for elimination inference algorithms</description>
 	<properties>
