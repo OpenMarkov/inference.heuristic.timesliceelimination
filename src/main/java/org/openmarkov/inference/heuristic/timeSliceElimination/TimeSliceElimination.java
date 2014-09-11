@@ -19,14 +19,17 @@ import org.openmarkov.core.exception.ConstraintViolationException;
 import org.openmarkov.core.exception.NonProjectablePotentialException;
 import org.openmarkov.core.exception.WrongCriterionException;
 import org.openmarkov.core.inference.heuristic.EliminationHeuristic;
-import org.openmarkov.core.model.network.ProbNet;
 import org.openmarkov.core.model.network.Node;
+import org.openmarkov.core.model.network.ProbNet;
 import org.openmarkov.core.model.network.Variable;
+import org.openmarkov.core.model.network.potential.TablePotential;
+import org.openmarkov.core.model.network.potential.operation.AuxiliaryOperations;
 
 /**
- * This heuristic works in a similar way as simple elimination does (choosing
- * always the node with less neighbors), but in the case of dynamic/temporal
- * models, it always eliminates variables in the last slice
+ * This heuristic is meant for dynamic/temporal models and it eliminates variables starting 
+ * from the last slice and towards the first. It eliminates all variables of a slice before
+ * proceeding to the next. Amongst the variables of each slice, it chooses the one that would
+ * create the smallest potential.
  * 
  * @author inigo
  * 
@@ -38,7 +41,7 @@ public class TimeSliceElimination extends EliminationHeuristic {
 	public TimeSliceElimination(ProbNet probNet, List<List<Variable>> variablesToEliminate) {
 		super(probNet, variablesToEliminate);
 		
-		int numSlices = getNumSlices(probNet);
+		int numSlices = getNumSlices(variablesToEliminate);
 
 		this.variablesToEliminateInSlices = new ArrayList<List<List<Variable>>> ();
 		
@@ -59,14 +62,16 @@ public class TimeSliceElimination extends EliminationHeuristic {
 		currentIndex = numSlices + 1;
 	}
 
-	private int getNumSlices(ProbNet probNet) {
+	private int getNumSlices(List<List<Variable>> variables) {
 		
 		int numSlices = -1;
-		List<Variable> variables = probNet.getVariables();
-		for(Variable variable : variables)
+		for(List<Variable> variableList : variables)
 		{
-			if(variable.isTemporal() && variable.getTimeSlice() > numSlices)
-				numSlices = variable.getTimeSlice();
+			for(Variable variable : variableList)
+			{
+				if(variable.isTemporal() && variable.getTimeSlice() > numSlices)
+					numSlices = variable.getTimeSlice();
+			}
 		}
 		return numSlices;
 	}
@@ -85,7 +90,7 @@ public class TimeSliceElimination extends EliminationHeuristic {
 	@Override
 	public Variable getVariableToDelete() {
 		Node bestNode = null;
-        int numNeighborsBestNode = Integer.MAX_VALUE;
+        int bestScore = Integer.MAX_VALUE;
         if(currentIndex >= 0)
         {
 	        for (int i = variablesToEliminateInSlices.size() - 1; i >= 0 && bestNode == null; i--) {
@@ -93,11 +98,13 @@ public class TimeSliceElimination extends EliminationHeuristic {
 	                Node node = probNet.getNode(variable);
 	                if(node != null)
 	                {
-		                int numSiblings = node.getNumSiblings();
-		                if (numSiblings < numNeighborsBestNode) {
-		                    bestNode = node;
-		                    numNeighborsBestNode = numSiblings;
-		                }
+	                	List<Variable> variables = AuxiliaryOperations.getUnionVariables(probNet.getProbPotentials(variable));
+	                	int tableSize = TablePotential.computeTableSize(variables);
+	                	if(tableSize < bestScore)
+	                	{
+	                		bestScore = tableSize; 
+	                		bestNode = node;
+	                	}
 	                }
 	            }
 	        }
