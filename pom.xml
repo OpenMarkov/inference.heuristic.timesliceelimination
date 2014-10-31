@@ -2,7 +2,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>org.openmarkov</groupId>
   <artifactId>org.openmarkov.inference.heuristic.timeSliceElimination</artifactId>
-  <version>0.1.5</version>
+  <version>0.1.6-SNAPSHOT</version>
   <name>org.openmarkov.inference.heuristic.timeSliceElimination</name>
   <description>Heuristic for the elimination order of variables for elimination inference algorithms</description>
 	<properties>
@@ -53,13 +53,13 @@
 		<dependency>
 			<groupId>org.openmarkov</groupId>
 			<artifactId>org.openmarkov.core</artifactId>
-			<version>0.1.5</version>
+			<version>0.1.6-SNAPSHOT</version>
 		</dependency>
 
       <dependency>
             <groupId>org.openmarkov</groupId>
             <artifactId>org.openmarkov.core</artifactId>
-            <version>0.1.5</version>
+            <version>0.1.6-SNAPSHOT</version>
             <scope>test</scope>
             <type>test-jar</type>
         </dependency>
@@ -67,7 +67,7 @@
 		<dependency>
 			<groupId>org.openmarkov</groupId>
 			<artifactId>org.openmarkov.inference.variableElimination</artifactId>
-			<version>0.1.5</version>
+			<version>0.1.6-SNAPSHOT</version>
 			<scope>test</scope>
 		</dependency>
 
