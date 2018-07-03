@@ -7,7 +7,6 @@
 
 package org.openmarkov.inference.heuristic.timeSliceElimination;
 
-import org.openmarkov.core.exception.CanNotDoEditException;
 import org.openmarkov.core.exception.ConstraintViolationException;
 import org.openmarkov.core.exception.NonProjectablePotentialException;
 import org.openmarkov.core.exception.WrongCriterionException;
@@ -70,7 +69,7 @@ public class TimeSliceElimination extends EliminationHeuristic {
 	}
 
 	@Override public void undoableEditWillHappen(UndoableEditEvent event)
-			throws ConstraintViolationException, CanNotDoEditException, NonProjectablePotentialException,
+			throws ConstraintViolationException, NonProjectablePotentialException,
 			WrongCriterionException {
 		// TODO Auto-generated method stub
 	}
